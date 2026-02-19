@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSC Chemistry Ch-11 - জৈব যৌগ</title>
+    <style>
+        :root {
+            --bg-body: #f1f5f9;
+            --white: #ffffff;
+            --primary-blue: #0284c7;
+            --primary-orange: #ea580c;
+            
+            /* জ্ঞানমূলক (ক) থিম */
+            --k-bg: #f0f9ff;
+            --k-border: #0ea5e9;
+            --k-text: #0369a1;
+
+            /* অনুধাবনমূলক (খ) থিম - উষ্ণ ও বিস্তারিত লুক */
+            --kh-bg: #fff8eb; 
+            --kh-border: #f97316;
+            --kh-text: #9a3412;
+        }
+
+        body {
+            font-family: 'SolaimanLipi', 'Kalpurush', Arial, sans-serif;
+            background-color: var(--bg-body);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 12px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: var(--white);
+            padding: 20px 10px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            border-top: 6px solid var(--primary-blue);
+        }
+
+        .exam-title { font-size: 1.8rem; font-weight: 800; margin: 0; color: #0f172a; }
+        .chapter-info { 
+            background: #e2e8f0; 
+            padding: 5px 15px; 
+            border-radius: 20px; 
+            display: inline-block; 
+            margin: 10px 0;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .teacher-info { font-size: 1rem; font-weight: bold; color: #475569; }
+        .watermark { font-size: 0.8rem; color: #cbd5e1; margin-top: 5px; }
+
+        .tab-nav { display: flex; gap: 10px; margin-bottom: 20px; }
+        .tab-btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            background: #cbd5e1;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        .tab-btn.active { background: var(--primary-blue); color: white; }
+        .tab-btn:last-child.active { background: var(--primary-orange); }
+
+        .page { display: none; }
+        .page.active { display: block; animation: slideIn 0.3s ease-out; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title { text-align: center; font-size: 1.3rem; margin-bottom: 20px; font-weight: bold; }
+
+        .qa-card {
+            background: var(--white);
+            margin-bottom: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        summary {
+            padding: 16px;
+            cursor: pointer;
+            font-weight: 600;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+        summary::after { content: '＋'; font-size: 1.2rem; color: #64748b; transition: 0.3s; }
+        details[open] summary::after { content: '×'; transform: rotate(90deg); }
+
+        .answer { padding: 16px; font-size: 1rem; border-top: 1px solid #f1f5f9; }
+
+        /* ক টাইপ স্টাইল */
+        #page-k .section-title { color: var(--k-text); }
+        #page-k .answer { background: var(--k-bg); border-left: 6px solid var(--k-border); color: #0c4a6e; }
+
+        /* খ টাইপ স্টাইল - বড় উত্তরের জন্য উপযোগী */
+        #page-kh .section-title { color: var(--kh-text); }
+        #page-kh .answer { 
+            background: var(--kh-bg); 
+            border-left: 6px solid var(--kh-border); 
+            color: #78350f;
+            text-align: justify;
+        }
+
+        footer { text-align: center; padding: 25px; color: #94a3b8; font-size: 0.85rem; margin-top: auto; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="exam-title">SSC-2026</div>
+        <div class="chapter-info">রসায়ন → ১১তম অধ্যায় → জৈব যৌগ</div>
+        <div class="teacher-info">MD Mehedi Hasan Nayeem (BSC in Physics)</div>
+        <div class="watermark">Developed By Nayeem</div>
+    </header>
+
+    <nav class="tab-nav">
+        <button class="tab-btn active" onclick="switchPage('page-k', this)">জ্ঞানমূলক (ক)</button>
+        <button class="tab-btn" onclick="switchPage('page-kh', this)">অনুধাবনমূলক (খ)</button>
+    </nav>
+
+    <!-- ক বিভাগ: জ্ঞানমূলক (সংক্ষিপ্ত উত্তর) -->
+    <main id="page-k" class="page active">
+        <div class="section-title">জ্ঞানমূলক প্রশ্ন- ক Type</div>
+        <div class="qa-card"><details><summary>১. অপরিশোধিত তেল কী?</summary><div class="answer">খনি থেকে সরাসরি পাওয়া তেলের মিশ্রণকে অপরিশোধিত তেল বা ক্রুড অয়েল বলে।</div></details></div>
+        <div class="qa-card"><details><summary>২. গ্যাসহোল কী?</summary><div class="answer">পেট্রোল বা গ্যাসোলিনের সাথে ১০-২০% ইথানল মিশ্রিত জ্বালানিকে গ্যাসহোল বলে।</div></details></div>
+        <div class="qa-card"><details><summary>৩. রেকটিফাইড স্পিরিট কী?</summary><div class="answer">৯৫.৬% ইথানল ও ৪.৪% পানির মিশ্রণকে রেকটিফাইড স্পিরিট বলে।</div></details></div>
+        <div class="qa-card"><details><summary>৪. মনোমার কী?</summary><div class="answer">পলিমার তৈরির ক্ষুদ্র অণুসমূহ যারা পরস্পর যুক্ত হয় তাদের প্রত্যেকটিকে মনোমার বলে।</div></details></div>
+        <div class="qa-card"><details><summary>৫. অ্যালকাইন কাকে বলে?</summary><div class="answer">কার্বন শিকলে অন্তত একটি কার্বন-কার্বন ত্রিবন্ধন (C≡C) থাকলে তাকে অ্যালকাইন বলে।</div></details></div>
+        <div class="qa-card"><details><summary>৬. সমগোত্রীয় শ্রেণি কী?</summary><div class="answer">একই কার্যকরী মূলক ও সাধারণ সংকেত যুক্ত একদল জৈব যৌগকে সমগোত্রীয় শ্রেণি বলে।</div></details></div>
+        <div class="qa-card"><details><summary>৭. বায়োডিগ্রেডেবল পদার্থ কী?</summary><div class="answer">যেসব পদার্থ প্রাকৃতিক উপায়ে অণুজীব দ্বারা পচে মাটিতে মিশে যায় তাদের বায়োডিগ্রেডেবল বলে।</div></details></div>
+        <div class="qa-card"><details><summary>৮. পলিমারকরণ কী?</summary><div class="answer">অসংখ্য ক্ষুদ্র অণু যুক্ত হয়ে একটি বড় অণু বা পলিমার গঠনের প্রক্রিয়াকে পলিমারকরণ বলে।</div></details></div>
+        <div class="qa-card"><details><summary>৯. ফরমালিন কী?</summary><div class="answer">মিথান্যাল বা ফরমালডিহাইডের ৪০% জলীয় দ্রবণকে ফরমালিন বলা হয়।</div></details></div>
+        <div class="qa-card"><details><summary>১০. জীবাশ্ম জ্বালানি কী?</summary><div class="answer">মৃত উদ্ভিদ ও প্রাণী থেকে লক্ষ লক্ষ বছরে ভূগর্ভে তৈরি কয়লা বা গ্যাসকে জীবাশ্ম জ্বালানি বলে।</div></details></div>
+        <div class="qa-card"><details><summary>১১. প্যারাফিন কী?</summary><div class="answer">অ্যালকেনকে প্যারাফিন বলা হয়, যার অর্থ হলো রাসায়নিকভাবে আসক্তিহীন।</div></details></div>
+        <div class="qa-card"><details><summary>১২. অ্যালডিহাইড কী?</summary><div class="answer">যেসব জৈব যৌগের অণুতে কার্যকরী মূলক হিসেবে -CHO মূলক থাকে তাদের অ্যালডিহাইড বলে।</div></details></div>
+        <div class="qa-card"><details><summary>১৩. জৈব এসিড কী?</summary><div class="answer">যেসব জৈব যৌগের অণুতে কার্বক্সিল মূলক (-COOH) বিদ্যমান থাকে তাদের জৈব এসিড বলে।</div></details></div>
+        <div class="qa-card"><details><summary>১৪. অ্যালকোহল কী?</summary><div class="answer">যেসব জৈব যৌগের অণুতে হাইড্রক্সিল মূলক (-OH) বিদ্যমান থাকে তাদের অ্যালকোহল বলে।</div></details></div>
+        <div class="qa-card"><details><summary>১৫. অলিফিন কাকে বলে?</summary><div class="answer">অ্যালকিনসমূহকে অলিফিন বলে, যার অর্থ হলো তৈলাক্ত পদার্থ বা তেল উৎপাদনকারী।</div></details></div>
+    </main>
+
+    <!-- খ বিভাগ: অনুধাবনমূলক (ব্যাখ্যামূলক উত্তর) -->
+    <main id="page-kh" class="page">
+        <div class="section-title">অনুধাবনমূলক প্রশ্ন- খ Type</div>
+        
+        <div class="qa-card"><details><summary>১. ইথিনকে অলিফিন বলা হয় কেন?</summary>
+        <div class="answer">অলিফিন (Olefin) শব্দের অর্থ হলো তেল উৎপাদনকারী। অ্যালকিন শ্রেণির নিম্নতর সদস্যরা (যেমন ইথিন বা প্রোপিন) হ্যালোজেনের (যেমন- ক্লোরিন, ব্রোমিন) সাথে বিক্রিয়া করে তৈলাক্ত পদার্থ উৎপন্ন করে। ইথিন ক্লোরিনের সাথে বিক্রিয়া করে ইথিলিন ডাইক্লোরাইড নামক তৈলাক্ত তরল গঠন করে বলেই একে অলিফিন বলা হয়।</div></details></div>
+
+        <div class="qa-card"><details><summary>২. PVC এক ধরনের যুত পলিমার কেন?</summary>
+        <div class="answer">যুত পলিমারকরণ হলো এমন একটি প্রক্রিয়া যেখানে অসংখ্য মনোমার অণু কোনো ক্ষুদ্র অংশ অপসারিত না করে সরাসরি একে অপরের সাথে যুক্ত হয়ে বড় অণু গঠন করে। পলিভিনাইল ক্লোরাইড (PVC) তৈরিতে অসংখ্য ভিনাইল ক্লোরাইড অণু উচ্চ তাপ ও চাপে যুক্ত হয় কিন্তু কোনো উপজাত উৎপন্ন করে না। যেহেতু মনোমার অণুগুলো সরাসরি সংযোজিত হয়, তাই PVC একটি যুত পলিমার।</div></details></div>
+
+        <div class="qa-card"><details><summary>৩. অ্যালকোহল হাইড্রোকার্বন নয় কেন?</summary>
+        <div class="answer">শুধুমাত্র কার্বন (C) ও হাইড্রোজেন (H) দ্বারা গঠিত যৌগকে হাইড্রোকার্বন বলে। অ্যালকোহলে কার্বন ও হাইড্রোজেন ছাড়াও অক্সিজেন (O) পরমাণু হাইড্রক্সিল মূলক (-OH) হিসেবে উপস্থিত থাকে। হাইড্রোকার্বনে অক্সিজেন থাকে না। যেহেতু অ্যালকোহল অক্সিজেন ধারণ করে, তাই এটি হাইড্রোকার্বন নয় বরং এটি একটি হাইড্রোকার্বনের জাতক বা জৈব যৌগ।</div></details></div>
+
+        <div class="qa-card"><details><summary>৪. মিথান্যাল পানিতে দ্রবণীয় কেন?</summary>
+        <div class="answer">মিথান্যাল বা ফরমালডিহাইড (HCHO) একটি পোলার জৈব যৌগ। এর অণুর অক্সিজেন পরমাণু অত্যন্ত ঋণাত্মক হওয়ায় এটি পানির অণুর (H₂O) ধনাত্মক হাইড্রোজেন পরমাণুর সাথে আন্তঃআণবিক হাইড্রোজেন বন্ধন গঠন করতে পারে। পোলার প্রকৃতি এবং পানির সাথে হাইড্রোজেন বন্ধন তৈরির ক্ষমতার কারণেই মিথান্যাল পানিতে অত্যন্ত দ্রবণীয়।</div></details></div>
+
+        <div class="qa-card"><details><summary>৫. বেনজিন বা ন্যাপথলিন অ্যারোমেটিক যৌগ কেন?</summary>
+        <div class="answer">বেনজিন বা ন্যাপথলিন (C₁₀H₈) হলো সমতলীয় চক্রাকার হাইড্রোকার্বন। এদের অণুতে পর্যায়ক্রমে দ্বিবন্ধন থাকে এবং এগুলো হাকেল নীতি (4n+2 সংখ্যক সঞ্চরণশীল পাই ইলেকট্রন) মেনে চলে। এই বৈশিষ্ট্যসমূহ এবং এদের বিশেষ ধরনের সুগন্ধ থাকার কারণে এদেরকে অ্যারোমেটিক হাইড্রোকার্বন বলা হয়।</div></details></div>
+
+        <div class="qa-card"><details><summary>৬. ইথেন ও ইথিনের মধ্যে কোনটি কম দাহ্য?</summary>
+        <div class="answer">ইথেন (C₂H₆) একটি সম্পৃক্ত হাইড্রোকার্বন এবং ইথিন (C₂H₄) একটি অসম্পৃক্ত হাইড্রোকার্বন। সম্পৃক্ত হাইড্রোকার্বনগুলোতে কার্বন-কার্বন একক বন্ধন থাকে যা সহজে ও সম্পূর্ণভাবে দহনযোগ্য। ইথেন নীল শিখায় জ্বলে এবং কম ধোঁয়া উৎপন্ন করে। অন্যদিকে ইথিন অসম্পৃক্ত হওয়ায় এটি ইথেন অপেক্ষা কম সহজে দহন হয় এবং দহনের সময় ধোঁয়া ও কালি বেশি উৎপন্ন করে। তাই ইথেন বেশি দাহ্য এবং ইথিন তুলনামূলক কম দাহ্য।</div></details></div>
+
+        <div class="qa-card"><details><summary>৭. ইথানয়িক এসিড একটি দুর্বল এসিড কেন?</summary>
+        <div class="answer">এসিডের শক্তি নির্ভর করে জলীয় দ্রবণে হাইড্রোজেন আয়ন (H⁺) ত্যাগের হারের ওপর। খনিজ এসিডসমূহ পানিতে সম্পূর্ণ বিয়োজিত হয়, কিন্তু ইথানয়িক এসিডের মতো জৈব এসিডগুলো জলীয় দ্রবণে খুব সামান্য বা আংশিকভাবে আয়নিত হয়। যেহেতু এটি অত্যন্ত কম পরিমাণ H⁺ আয়ন তৈরি করে, তাই ইথানয়িক এসিড একটি দুর্বল এসিড।</div></details></div>
+
+        <div class="qa-card"><details><summary>৮. অ্যালকেন কেন ভালো জ্বালানি?</summary>
+        <div class="answer">অ্যালকেনগুলোতে কার্বন পরমাণুগুলো একক বন্ধনে আবদ্ধ থাকে এবং এতে হাইড্রোজেনের শতকরা পরিমাণ বেশি থাকে। দহনের সময় অ্যালকেন নীল শিখায় জ্বলে এবং কোনো ধোঁয়া বা বিষাক্ত কালি (কার্বন কণা) উৎপন্ন করে না। এর দহন প্রায় সম্পূর্ণ হয় বলে এটি প্রচুর তাপশক্তি দেয়। অ্যালকিন অপেক্ষা অ্যালকেনে তাপন মূল্য বেশি হওয়ায় এটি উন্নত মানের জ্বালানি।</div></details></div>
+
+        <div class="qa-card"><details><summary>৯. ডাই-মিথাইল ইথার ও ইথানল সমাণু কেন?</summary>
+        <div class="answer">যেসব যৌগের আণবিক সংকেত একই কিন্তু গাঠনিক সংকেত ও ধর্ম ভিন্ন, তাদের সমাণু বলে। ডাই-মিথাইল ইথার (CH₃-O-CH₃) এবং ইথানল (CH₃CH₂OH) উভয়েরই আণবিক সংকেত হলো C₂H₆O। কিন্তু একজনের কার্যকরী মূলক ইথার এবং অন্যজনের অ্যালকোহল। একই আণবিক সংকেত থাকা সত্ত্বেও গাঠনিক ভিন্নতার কারণে এরা একে অপরের সমাণু।</div></details></div>
+
+        <div class="qa-card"><details><summary>১০. ইথানলকে জৈব জ্বালানি বলা হয় কেন?</summary>
+        <div class="answer">ইথানলকে সাধারণত শর্করা বা স্টার্চ সমৃদ্ধ শস্য (যেমন- আখ, ভুট্টা, আলু) থেকে গাজন বা ফারমেন্টেশন প্রক্রিয়ায় উৎপন্ন করা হয়। যেহেতু এটি সরাসরি উদ্ভিদজাত উৎস থেকে তৈরি করা হয় এবং এটি নবায়নযোগ্য জ্বালানি হিসেবে ব্যবহৃত হতে পারে, তাই ইথানলকে জৈব জ্বালানি বা বায়ো-ফুয়েল বলা হয়।</div></details></div>
+
+        <div class="qa-card"><details><summary>১১. মিথেনের অপূর্ণ দহন ক্ষতিকর কেন?</summary>
+        <div class="answer">মিথেনের পূর্ণ দহনে কার্বন ডাই-অক্সাইড ও পানি তৈরি হয়। কিন্তু অক্সিজেনের অভাব থাকলে মিথেনের অপূর্ণ দহন ঘটে, যার ফলে বিষাক্ত কার্বন মনোক্সাইড (CO) গ্যাস এবং কার্বন কণা (কালি) উৎপন্ন হয়। কার্বন মনোক্সাইড রক্তে অক্সিজেনের প্রবাহ বন্ধ করে দেয় যা শ্বাসকষ্ট ও মৃত্যুর কারণ হতে পারে। এছাড়া অবিক্রিয়িত মিথেন বায়ুমণ্ডলের উষ্ণতা বাড়িয়ে দেয়, যা পরিবেশের জন্য মারাত্মক ক্ষতিকর।</div></details></div>
+    </main>
+
+    <footer>
+        &copy; 2026 Developed By Nayeem
+    </footer>
+</div>
+
+<script>
+    function switchPage(pageId, btn) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        btn.classList.add('active');
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    // ক্লোজ ওদার ডিটেইলস (একটি খুললে অন্যটি বন্ধ হবে)
+    document.querySelectorAll('details').forEach((el) => {
+        el.addEventListener('toggle', (e) => {
+            if (el.open) {
+                document.querySelectorAll('details[open]').forEach((opened) => {
+                    if (opened !== el) opened.removeAttribute('open');
+                });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
+
